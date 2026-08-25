@@ -74,9 +74,8 @@ similar — see the trigger phrases in
 
 ## Status
 
-First full draft complete — SKILL.md, all four agents, all six reference
-guides, and all five companion commands have real content, not
-placeholders. Not yet run end-to-end against a real company; treat this as
+First full version complete — SKILL.md, all four agents, all six reference
+guides, and all five companion commands have real content, validation is in progress (against a real company use-case) treat this as
 an untested v1 pending real-world QA.
 
 ## License
