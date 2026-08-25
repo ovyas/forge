@@ -1,0 +1,17 @@
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Local Claude Code settings (personal overrides, not shared)
+.claude/settings.local.json
+
+# Forge run artifacts — created when Forge is actually used against a real
+# company, not part of the distributable skill itself
+research/
+internal/
+.forge/
