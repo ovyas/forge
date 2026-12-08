@@ -46,21 +46,35 @@ co-founder, or whoever else can genuinely say no.
 
 ## Write the charter
 
-Write `charter.md` into the Forge working directory for this request:
+Everything Forge produces for a request lives in one directory:
+`.forge/<slug>/`, where `<slug>` is a short kebab-case name derived from the
+request. The charter, the delta, the decision record, and later the spec pack
+all go there. Keep it in the repository rather than outside it — these records
+are meant to be reviewable in a pull request alongside the change they justify.
+
+Write `.forge/<slug>/charter.md`:
 
 - The request, restated in one sentence
 - Who's deciding, and by when
 - Route (Trace / Weigh / Full) and the reasoning in a line
 - Reversibility: what it costs to undo if wrong
 - Scope boundary — what this explicitly does not cover
+- `repo:` — the path to the codebase this concerns. Default to the session's
+  working directory if it's a git repository; ask if it isn't, and if the
+  request is purely about a market or an idea with no code involved, write
+  `repo: none`
 - Mode: Blackbox or Grounded, if internal materials were supplied
 - Any Tier 0 facts the user supplied that research won't find
 
+If an existing `.forge/<slug>/` already matches this request, read it and ask
+whether to update it rather than creating a near-duplicate.
+
 ## Then stop
 
-Say which route it took, who's deciding, and what the next stage would be —
-`/forge:ground` for Weigh and Full, or `/forge:delta` alone for Trace, since a
-bug needs the system lane and nothing else.
+Say which route it took, who's deciding, where the charter landed, and what
+the next stage would be — `/forge:delta` on Trace, since a bug needs the
+system lane and nothing else; `/forge:delta` then `/forge:decide` on Weigh;
+`/forge:ground` on Full.
 
 Do not run the next stage. Frame exists to make a routing decision explicit,
 and rolling straight into research defeats that.

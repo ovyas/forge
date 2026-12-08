@@ -14,13 +14,18 @@ available and you want the case circulated first.
 
 ## Before starting
 
-Read `charter.md` for the route, the decider, and the reversibility rating. If
-there's no charter, run Frame first — Decide without a route doesn't know how
-much process to apply, and without a named decider it produces a document
-rather than a decision.
+Read `.forge/<slug>/charter.md` for the route, the decider, and the
+reversibility rating. If there's no charter, run Frame first — Decide without a
+route doesn't know how much process to apply, and without a named decider it
+produces a document rather than a decision.
 
-Read whatever Ground produced. If the evidence is thin, say so rather than
-compensating with confident prose. A case built on gaps should show its gaps.
+Read whatever Ground produced into the same directory: `delta.md` from the
+system lane, research findings from the market lane. The delta is the
+feasibility input on Weigh and Full, and if it flagged a re-route, resolve that
+before building a case on the old route.
+
+If the evidence is thin, say so rather than compensating with confident prose.
+A case built on gaps should show its gaps.
 
 ## Pass one: the case
 
@@ -65,7 +70,7 @@ field people skip and the one that makes the rest honest.
 
 ## Record it
 
-Write `decision-record.md` with every required field from
+Write `.forge/<slug>/decision-record.md` with every required field from
 `references/decision-record.md`: date, decider, verdict, the no-go condition,
 four risks with owners, the gate questions, success metric and baseline on go,
 named dissent, revisit triggers, and links to the evidence.

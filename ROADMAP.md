@@ -3,16 +3,16 @@
 Seven increments, each one leaving Forge in a working state. Sequenced so
 everything needing no credentials lands before anything that does.
 
-**A is done.** The judgement half of the loop runs: triage a request, route
-it, build a case at the right depth, and record a verdict somebody owns.
+**A and B are done.** Triage a request, route it, read the codebase, build a
+case at the right depth, and record a verdict somebody owns.
 
-**B + C completes the first useful milestone** — the Trace path end to end,
-minus the ticket write. Trace is where most of the volume is.
+**C completes the first useful milestone** — the Trace path end to end, minus
+the ticket write. Trace is where most of the volume is.
 
 | | Delivers | New dependency |
 |---|---|---|
 | **A** | ✅ **Done.** Six-stage structure, **Frame** with triage and a charter, **Decide** with the gate questions and a Decision Record. The research engine became Ground's market lane, unchanged | none |
-| **B** | **Ground's system lane.** The delta statement — what the code does today, cited to files and tests; blast radius; promotion/demotion triggers | none |
+| **B** | ✅ **Done.** Ground's system lane — the delta statement, cited to files and tests, with blast radius and re-route signals. `/forge:delta` and the read-only `surveyor` agent | none |
 | **C** | **Define.** Shape pass with the state and copy inventories, Prototype pass, Specify pass with EARS, and the RFA contract as a runnable gate | none |
 | **D** | **Ground's signal lane** over file ingest. Signal schema, dedupe, theme clustering, the Tier 1a/1b/1c split | none |
 | **E** | Live connectors behind the same reader interface — Productboard and Linear, read-only first | API tokens |
@@ -44,10 +44,11 @@ Nothing is thrown away.
 
 ## Open design questions
 
-1. **Where does the spec pack live?** Writing into the target repo makes the
-   PRD reviewable in a pull request, which is the point — but it means Forge
-   needs to be pointed at a codebase, which it currently never is. Ground's
-   system lane needs the same pointer, so this blocks B as well as C.
+1. ~~**Where does the spec pack live?**~~ **Settled in B.** Everything for a
+   request lives in `.forge/<slug>/` inside the repository, so the records are
+   reviewable in a pull request alongside the change they justify. Forge
+   resolves the repo from `--repo`, then the charter's `repo:` field, then the
+   session's working directory.
 2. **Whose constitution?** The RFA contract inherits organizational standards,
    and for design that means the design system. Forge needs somewhere to read
    both from, or C has to generate starters.

@@ -80,14 +80,30 @@ If the user explicitly asks to start a new Forge document rather than revise, pr
 ## Stages
 
 Forge is a six-stage loop: **Frame → Ground → Decide → Define → Assign →
-Reconcile**. Two stages are built; the rest are in progress (see the repo's
+Reconcile**. Three stages are built; the rest are in progress (see the repo's
 ROADMAP).
 
 - **Frame** (`/forge:frame`) — triage the request, pick a route, name a
   decider. Writes `charter.md`. See `references/triage.md`.
+- **Ground**, system lane (`/forge:delta`) — read the codebase and report what
+  it does today versus what the request needs. Writes `delta.md`. See
+  `references/delta-statement.md`.
+- **Ground**, market lane (`/forge:research`) — verify a claim or explore an
+  idea. The research workflow below is this lane.
 - **Decide** (`/forge:decide`) — build the case, work the gate questions,
   record a verdict. Writes `decision-record.md`. See
   `references/decision-record.md`.
+
+### Working directory
+
+Everything Forge produces for one request lives in `.forge/<slug>/` inside the
+repository — charter, delta, research, decision record, and later the spec
+pack. Keeping it in the repo is deliberate: these records are meant to be
+reviewable in a pull request next to the change they justify.
+
+Standalone research with no charter is the exception and persists to
+`./research/`, since explore mode usually runs before there's a request at
+all.
 
 The research workflow below is Ground's market lane plus the case half of
 Decide. When a charter exists, read it first: its route determines how much of
@@ -100,7 +116,7 @@ the full workflow:
 
 | Route | What runs |
 |---|---|
-| **Trace** | None of the workflow below. The system lane only — currently manual, pending `/forge:delta` |
+| **Trace** | None of the workflow below. The system lane only (`/forge:delta`) |
 | **Weigh** | A scoped subset: the one competitive or market question the request turns on. Not the full audit |
 | **Full** | The whole workflow below |
 
@@ -188,6 +204,7 @@ Share the published link with the user and summarize what was produced. Before t
 ## Related Commands
 
 - `/forge:frame [request]` — stage 1. Triage, route, decider, charter
+- `/forge:delta [area]` — stage 2, system lane. What the code does vs. needs to do
 - `/forge:decide [--case-only]` — stage 3. Case, gate questions, verdict
 - `/forge:research [input]` — standalone evidence pass, in one of two modes. **Verify** (the default) tests a claim you already have. **Explore** maps a space you don't — an idea, a hunch, or a theme from internal signals — and returns a landscape plus a proposed triage rather than a verdict on a claim. The mode is inferred from the input; `--explore`, `--verify`, and `--from-theme <id>` override it. Explore mode runs before there is an ask and feeds intake rather than requiring it.
 
@@ -196,6 +213,7 @@ Share the published link with the user and summarize what was produced. Before t
 Reference guides in `references/`:
 
 - `triage.md` — the three triage questions, the four routes, and re-routing
+- `delta-statement.md` — the five fields, citation discipline, re-route signals
 - `decision-record.md` — verdict types, required fields, the no-go condition
 - `evidence-sourcing.md` — free/ToS-safe sourcing policy for all evidence-gathering
 - `market-sizing.md` — TAM/SAM/SOM methodology

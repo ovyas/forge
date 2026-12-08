@@ -97,17 +97,27 @@ never scraped or paywalled data.
 
 In the six-stage model above, that's Ground's market lane plus most of Decide.
 
-**Also working.** Frame and Decide. `/forge:frame` triages a request, picks a
-route, names who decides, and writes a charter. `/forge:decide` builds the case
-at whatever depth the route calls for, works six gate questions adversarially,
-and records a verdict with the condition that would have made it a no.
+**Also working.** Frame, Decide, and the system lane.
 
-**What doesn't exist yet.** Ground's signal and system lanes, Define, Assign,
-Reconcile. Five of the eight commands. See [ROADMAP.md](ROADMAP.md) for the
-build order.
+- `/forge:frame` triages a request, picks a route, names who decides, writes a
+  charter.
+- `/forge:delta` points Forge at your codebase and reports what it does today
+  versus what the request needs, with file-level citations, a blast-radius
+  read, and explicit unknowns. The agent behind it has no write tools, so it
+  can't modify the code it reads.
+- `/forge:decide` builds the case at whatever depth the route calls for, works
+  six gate questions adversarially, and records a verdict along with the
+  condition that would have made it a no.
 
-So you can run the judgement half of the loop today. The definition half, the
-part that produces specs for coding agents, isn't built.
+Everything for one request lands in `.forge/<slug>/` in your repo — charter,
+delta, research, decision record. That's on purpose: these records should be
+reviewable in a pull request next to the change they justify.
+
+**What doesn't exist yet.** Ground's signal lane, Define, Assign, Reconcile.
+Four of the eight commands. See [ROADMAP.md](ROADMAP.md) for the build order.
+
+So the judgement half of the loop runs today. The definition half, the part
+that produces specs for coding agents, isn't built.
 
 ## Setup
 
@@ -164,7 +174,7 @@ work from a previous session.
 | `/forge:assign` | 5 | Hand off to tickets or a queue | planned |
 | `/forge:reconcile` | 6 | Did what we predicted happen? | planned |
 | `/forge:research` | 2 | Verify a claim, or explore an idea | **works** |
-| `/forge:delta` | 2 | What the code does now vs. what it needs to do | planned |
+| `/forge:delta` | 2 | What the code does now vs. what it needs to do | **works** |
 
 Eight commands, not eighteen. An earlier draft had one per activity, which was
 unlearnable. These are the points you'd actually want to jump to.
