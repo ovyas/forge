@@ -71,9 +71,8 @@ Before starting the full workflow, check whether a Forge artifact already exists
    - **Refresh evidence** — re-run Researcher against new developments (funding news, a competitor launch, a new product release)
    - **Add or adjust an opportunity** — bring in a new expansion direction, or revise TAM/SAM/SOM and risk ratings for an existing one
    - **Incorporate internal materials** — the user now has internal content to add, flipping the document from Blackbox to Grounded mode
-   - **Apply board-review feedback** — fold in accepted directives from a `/forge:board-review` run
    - **Update company stage** — the company has moved stages (e.g. closed a funding round), which reweights the risk framework
-3. **Edit surgically.** Invoke the `forge:revision` agent with the specific directive. Only the affected sections change — everything else is preserved untouched.
+3. **Edit surgically.** Invoke the `forge:revision` agent with the specific directive — there is no command for it; the orchestrator calls it when a change upstream invalidates records downstream. Only the affected sections change — everything else is preserved untouched.
 4. **Republish and review.** Republish the artifact in place (same link) and increment the version — minor bump for content edits, major bump for a structural change (opportunity added/removed, mode or stage change). Present what changed to the user.
 
 If the user explicitly asks to start a new Forge document rather than revise, proceed with the full workflow below even if a prior artifact exists.
@@ -149,15 +148,11 @@ Rank opportunities relative to each other rather than presenting them as an undi
 
 Assemble the researched and synthesized content into the artifact, with a visible header showing company name, mode (Blackbox/Grounded), stage, and version (v1.0 for a new document). Publish via the Artifact tool.
 
-Share the published link with the user and summarize what was produced. Offer the related commands below as next steps — particularly `/forge:board-review` before treating any 12–18 month expansion plan as final.
+Share the published link with the user and summarize what was produced. Before treating any 12–18 month expansion plan as final, work the six gate questions in `references/risk-framework.md` — adversarially, as a skeptic would.
 
 ## Related Commands
 
 - `/forge:research [input]` — standalone evidence pass, in one of two modes. **Verify** (the default) tests a claim you already have. **Explore** maps a space you don't — an idea, a hunch, or a theme from internal signals — and returns a landscape plus a proposed triage rather than a verdict on a claim. The mode is inferred from the input; `--explore`, `--verify`, and `--from-theme <id>` override it. Explore mode runs before there is an ask and feeds intake rather than requiring it.
-- `/forge:board-review` — on-demand board member/partner stress test (pre-prompt first, see references/board-review-lens.md)
-- `/forge:revise [directive]` — cascading surgical edit
-- `/forge:export` — push to Google Doc/Notion if available, no-op otherwise
-- `/forge:brief` — generate/refresh the separate condensed artifact (kept loosely coupled — candidate for extraction into its own skill later)
 
 ## Additional Resources
 
@@ -165,7 +160,6 @@ Reference guides in `references/`:
 
 - `evidence-sourcing.md` — free/ToS-safe sourcing policy for all evidence-gathering
 - `market-sizing.md` — TAM/SAM/SOM methodology
-- `risk-framework.md` — five-risk framework, stage weighting, regulatory floor
+- `risk-framework.md` — five-risk framework, stage weighting, regulatory floor, and the six gate questions at Decide
 - `product-audit.md` — capability inventory, gap analysis, customer-voice mining
 - `competitive-analysis.md` — positioning map, analogous-company pattern matching
-- `board-review-lens.md` — board review challenge questions and pre-prompt

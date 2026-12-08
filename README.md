@@ -126,13 +126,13 @@ rest is designed, not built.
 - A six-tier evidence hierarchy and a free, ToS-safe sourcing policy —
   official filings and public pages, never scraped or paywalled data. See
   [`evidence-sourcing.md`](skills/forge/references/evidence-sourcing.md)
-- Four agents, six reference guides, five commands, packaged as a plugin
+- Two agents, five reference guides, and `/forge:research`, packaged as a plugin
 
 **Designed, not built** — see [ROADMAP.md](ROADMAP.md)
 
 - Frame and its triage · Ground's signal and system lanes · the explicit
   judgement gate and Decision Record · Define in full · Assign · Reconcile
-- Eleven of the sixteen commands
+- Seven of the eight commands
 
 Treat `0.1.0` as untested pending real-world QA.
 
@@ -174,19 +174,23 @@ command costs always-on context whether used or not.
 | `/forge:frame` | 1 | Triage, declare a path, name a decider | planned |
 | `/forge:ground` | 2 | Run the evidence lanes the path calls for | planned |
 | `/forge:decide` | 3 | Build the case, record the verdict | planned |
-| `/forge:define` | 4 | Shape → Prototype → Specify | planned |
-| `/forge:prototype` | 4 | Wireframe, then a clickable prototype | planned |
+| `/forge:define` | 4 | Shape → Prototype → Specify, ending at the RFA gate | planned |
 | `/forge:assign` | 5 | Assign passing Stories — tickets, queue, or payloads | planned |
 | `/forge:reconcile` | 6 | Outcome against prediction | planned |
 | `/forge:research` | 2 | Evidence pass — verify a claim, or explore an idea or signal theme | **works** |
-| `/forge:board-review` | 3 | Adversarial stress test of the 12–18 month plan | **works** |
-| `/forge:revise` | — | Apply a directive, trace cascading effects, edit surgically | **works** |
-| `/forge:brief` | — | Condensed artifact distilled from the full document | **works** |
-| `/forge:export` | — | Push to Google Doc or Notion where available | **works** |
 | `/forge:delta` | 2 | What the code does now, and what it must do | planned |
-| `/forge:status` | — | Where this ask is, what's next, what's blocking | planned |
-| `/forge:trace` | — | Follow the chain either direction | planned |
-| `/forge:ready` | 4 | Run the RFA contract against a Story | planned |
+
+Six stages, six commands, plus the two questions worth asking with no loop
+around them. Both of those are Ground lanes reached directly: `research` is
+the market lane, `delta` the system lane. A PM wondering whether an idea has
+legs, and an engineer asking what a module actually does today, should not
+have to know they are entering stage 2.
+
+Everything else is an argument or a sentence. Passes take flags
+(`define --pass prototype`), the RFA gate is Define's exit rather than its own
+command, and "where are we on this?" or "update the TAM and trace what it
+affects" are things you say, not commands you memorize — the skill triggers on
+natural language, so that is the real front door.
 
 `/forge:research` carries two modes, because the two questions a PM actually
 arrives with are different shapes. **Verify** tests a claim you already have.

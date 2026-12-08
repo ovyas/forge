@@ -32,9 +32,12 @@ Nothing is thrown away.
   internal evidence tiers
 - `forge:revision`'s cascade-tracing becomes *more* important — a changed
   signal weight now ripples through theme → case → verdict → spec
-- `forge:board-reviewer` becomes the adversarial input to Decide on the Full
-  path, still a single perspective rather than a panel
-- `forge:brief` stays exactly as decoupled as it is
+- `forge:board-reviewer` and `forge:brief` are **removed**. Both existed to
+  serve v1's output — a persuasion document for a board conversation. An
+  AI-DLC produces a Decision Record and a spec pack, and neither needs a
+  condensed restatement or a standalone strategy critique. The board-review
+  challenge dimensions survive as the six gate questions in
+  `risk-framework.md`, asked at Decide on every path and scaled to the ask
 
 ## Open design questions
 
