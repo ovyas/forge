@@ -16,7 +16,10 @@ description: >
   "validate new opportunity {x} to expand product {y}",
   "what are the risks that a board member or partner may see in
   pivoting in direction {x}", "is there a real market for {x}",
-  "market validation for {x}", "competitive reality check for {x}"
+  "market validation for {x}", "competitive reality check for {x}",
+  "should we build {x}", "is {x} worth building",
+  "is there an opportunity in {x}", "explore {x} as an idea",
+  "what is the market for {x}", "research the {x} space"
 ---
 
 # Forge
@@ -150,7 +153,7 @@ Share the published link with the user and summarize what was produced. Offer th
 
 ## Related Commands
 
-- `/forge:research [question]` — standalone evidence deep-dive
+- `/forge:research [input]` — standalone evidence pass, in one of two modes. **Verify** (the default) tests a claim you already have. **Explore** maps a space you don't — an idea, a hunch, or a theme from internal signals — and returns a landscape plus a proposed triage rather than a verdict on a claim. The mode is inferred from the input; `--explore`, `--verify`, and `--from-theme <id>` override it. Explore mode runs before there is an ask and feeds intake rather than requiring it.
 - `/forge:board-review` — on-demand board member/partner stress test (pre-prompt first, see references/board-review-lens.md)
 - `/forge:revise [directive]` — cascading surgical edit
 - `/forge:export` — push to Google Doc/Notion if available, no-op otherwise

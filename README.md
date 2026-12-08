@@ -178,7 +178,7 @@ command costs always-on context whether used or not.
 | `/forge:prototype` | 4 | Wireframe, then a clickable prototype | planned |
 | `/forge:assign` | 5 | Assign passing Stories — tickets, queue, or payloads | planned |
 | `/forge:reconcile` | 6 | Outcome against prediction | planned |
-| `/forge:research` | 2 | Standalone evidence deep-dive on one claim | **works** |
+| `/forge:research` | 2 | Evidence pass — verify a claim, or explore an idea or signal theme | **works** |
 | `/forge:board-review` | 3 | Adversarial stress test of the 12–18 month plan | **works** |
 | `/forge:revise` | — | Apply a directive, trace cascading effects, edit surgically | **works** |
 | `/forge:brief` | — | Condensed artifact distilled from the full document | **works** |
@@ -187,6 +187,20 @@ command costs always-on context whether used or not.
 | `/forge:status` | — | Where this ask is, what's next, what's blocking | planned |
 | `/forge:trace` | — | Follow the chain either direction | planned |
 | `/forge:ready` | 4 | Run the RFA contract against a Story | planned |
+
+`/forge:research` carries two modes, because the two questions a PM actually
+arrives with are different shapes. **Verify** tests a claim you already have.
+**Explore** maps a space you don't — a product idea, or a theme derived from
+usage data and the sales/CS funnel — and returns a landscape plus a proposed
+triage, so it feeds Frame rather than dead-ending in a document. The mode is
+inferred from the input; `--explore`, `--verify`, and `--from-theme <id>`
+override it.
+
+Explore mode is the practical front door. Most product work does not start at
+Frame with a well-formed ask; it starts at "I think X might be worth doing," or
+at a pattern somebody noticed in the funnel. It is also allowed to come back
+negative — "there is nothing here" is a successful outcome, and far cheaper
+here than after Define.
 
 ## Prior art
 
