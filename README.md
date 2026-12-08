@@ -1,221 +1,188 @@
 # Forge
 
-**The stage before the spec.** Every AI-native development lifecycle —
-AWS AI-DLC, GitHub Spec Kit, Kiro, BMAD — starts at *business intent already
-granted*. None of them ask whether the thing is worth building, and none read
-the system before deciding. Forge is the part that comes first: evidence to
-case to judgement to a spec an agent can actually execute.
+Forge is a Claude Code plugin that helps you work out what to build, decide
+whether to build it, and then write it down precisely enough to hand to a
+coding agent.
 
-A Claude Code plugin.
+It stops at the handoff. Forge doesn't write your code.
 
-> **Interim README.** Forge is mid-transition from a product-strategy research
-> skill into the full framework described below. [What works today](#what-works-today)
-> is explicit about which parts are built and which are designed. Expect this
-> document to change.
+## Why I built it
 
-## The gap
+Every spec-driven tool I tried starts after the hard part. Kiro opens at
+`requirements.md`. GitHub's Spec Kit opens at `/specify`. AWS's AI-DLC takes
+"business intent" as an input you already have. They're all good at turning a
+decision into working software, and none of them help you make the decision.
 
-| | AI-DLC | Spec Kit | Kiro | BMAD | Forge |
-|---|---|---|---|---|---|
-| Live signal intake | — | — | — | — | **owns** |
-| Market & competitive research | — | — | — | thin | **owns** |
-| Business case & sizing | — | — | — | thin | **owns** |
-| Go / no-go with a kill record | — | — | — | — | **owns** |
-| Current-system delta analysis | partial | partial | partial | partial | **owns** |
-| PRD · stories · acceptance criteria | full | full | full | full | **owns** |
-| Technical architecture | full | full | full | full | defers |
-| Implementation | full | full | full | full | defers |
-| Post-ship reconciliation | — | — | — | — | **owns** |
+That's backwards from how the work actually goes. In a real team the question
+isn't "how do I specify this," it's "should we do this at all, and how would we
+know?" The evidence that would answer it is sitting in Productboard, in Linear,
+in support tickets and sales calls, and none of those tools look at it.
 
-Forge ends where those tools begin, and emits what their intake already
-expects — Units, Stories, and acceptance criteria. An organization running
-AI-DLC or Kiro gains Forge without changing anything downstream.
+The second gap bothered me more. Nobody reads the code before deciding. So you
+get specs for things the product already does, or "bugs" that turn out to be
+missing features nobody ever built, or a two-line fix that quietly breaks three
+other callers. Reading the system first is cheap and almost nobody does it.
 
-## Six stages
+So Forge covers the part before the spec, and emits what the spec-driven tools
+already expect.
 
-| | Stage | Role | Done when |
-|---|---|---|---|
-| 1 | **Frame** | Triage the ask, declare a path, name a decider | A path is declared and a decider is named |
-| 2 | **Ground** | Establish what's true — three lanes: signal, market, system | Every claim the case rests on has a source and tier, or is marked a gap |
-| 3 | **Decide** | Build the case, record a verdict against it | A verdict carries a name and a date, and the no-go condition is written down |
-| 4 | **Define** | Shape → Prototype → Specify | Every Story passes all nine Ready-for-Agent checks |
-| 5 | **Assign** | Hand the spec to whoever implements it | Every passing Story has a ticket, an assignee, and a link back to its Decision Record |
-| 6 | **Reconcile** | Compare what happened to what was predicted | The difference is written down — including when they match |
+## What it does
 
-**Reconcile is what makes this a cycle rather than a funnel.** None of the
-reference methodologies close the loop; nothing checks whether the shipped
-thing moved the metric the case promised. Its output re-enters Ground, so the
-next ask is argued against a record of how the last one landed.
+Six stages. Most asks don't run all of them.
 
-## Three paths
+1. **Frame** — triage the request. What's being decided, by whom, and how much
+   process does it deserve?
+2. **Ground** — find out what's true. Three lanes: customer signals, the market,
+   and what the code does today.
+3. **Decide** — make the call and write it down, including what would have made
+   it a no.
+4. **Define** — shape it, prototype it, then specify it as stories with
+   acceptance criteria an agent can't misread.
+5. **Assign** — hand it off. Tickets, or a local work queue.
+6. **Reconcile** — after it ships, check whether the thing you predicted
+   actually happened.
 
-Not every ask earns six stages. A framework that puts a market-sizing exercise
-in front of a CSV escaping bug deserves to be abandoned. Two questions at
-Frame pick the route:
+A bug fix and a new product line shouldn't cost the same. Frame picks one of
+three routes:
 
-- **Is the correct behavior already settled** — by a promise, a spec, a
-  regulation, a contract?
-- **Where does the uncertainty live** — in the system, or in the market?
+- **Trace** — bugs, regressions, compliance work. The right behavior is already
+  settled, so there's no case to argue. Read the code, write the criteria, go.
+- **Weigh** — enhancements, performance, tech debt. The capability exists; the
+  question is whether this change to it earns a slot.
+- **Full** — new capabilities and new products. Nothing is settled and the
+  evidence is outside the building. Everything runs.
 
-| Path | For | Runs |
-|---|---|---|
-| **Trace** | Bugs, regressions, compliance mandates | System lane only · severity call · full Define |
-| **Weigh** | Enhancements, performance, tech debt, migrations | System + scoped market · case-lite, one decider · full Define |
-| **Full** | New capabilities, new products, market entry | All three lanes · PR-FAQ + full gate · full Define |
+Define and the acceptance criteria are the same on all three. The judgement
+work flexes; the specification work doesn't. A bug handed to an agent needs
+criteria just as badly as a feature does, arguably more, because nobody is
+watching it closely.
 
-A third question — *if this is wrong, what does it cost to undo?* — sets how
-much ceremony the path gets. **Ceremony scales with reversibility and blast
-radius, never with story points.**
+## Goals
 
-Paths are a starting hypothesis, not a verdict. The most valuable thing the
-loop does is catch an ask that isn't what it was filed as: a reported bug that
-turns out to be a missing capability, or an "enhancement" that only pays off
-for a segment you don't serve. Asks that close without being built get
-counted — a loop that regularly closes asks is paying for itself.
+- Make the decision explicit, recorded, and owned by a named person, so that
+  six months later you can tell why you built something.
+- Keep "no" available. A request that gets closed without being built is a
+  good outcome, and Forge counts those.
+- Read the system before specifying changes to it.
+- Produce specs a coding agent can execute without asking a question, because
+  an agent that has to guess produces confident, plausible, wrong work.
+- Stay proportionate. If this framework makes a CSV escaping bug feel like a
+  product launch, it has failed and you should stop using it.
 
-## Two delivery modes
+## What it isn't
 
-The spec pack is **byte-identical in both**. Mode is a late-binding decision
-made at Assign, chosen per ask, not once per organization.
+- **Not a coding tool.** Forge stops at a ticket or a work queue.
+  Implementation belongs to Claude Code, or Kiro, or your team.
+- **Not project management.** No boards, no estimates, no velocity.
+- **Not a replacement for AI-DLC, Kiro, or Spec Kit.** It runs before them and
+  emits what their intake already reads. If your team has standardized on one
+  of those, keep it.
+- **Not a research report generator.** Forge started as a product-strategy
+  research skill and that part still works, but it's now one lane of one stage
+  rather than the point.
+- **Not an approval workflow.** The gate at Decide is a record, not a
+  permission system.
 
-| | Handoff | Resident |
-|---|---|---|
-| Who implements | Another AI-DLC — Kiro, Q Developer, Linear coding sessions, another team | Claude Code |
-| Assign writes | Tickets, or payload files | A local work queue |
-| Fits | A team with ticketing and parallel work | A solo builder or small team |
+## Status
 
-Because the format is shared, switching costs nothing in either direction, and
-both can run at once — a Trace-path bug resident, a Full-path capability handed
-off. Handoff is the mode that matters more: it's what makes Forge useful to
-people who don't use Claude Code at all.
+Version `0.1.0`. Be skeptical.
 
-## The Ready-for-Agent contract
+**What works today.** The research engine: company and strategy context,
+product audit, competitive landscape, market trends, market sizing per
+opportunity, and a five-risk assessment weighted by company stage. It runs in
+two modes, Blackbox (public sources only) and Grounded (your internal
+materials as source of truth), and tags every claim with where it came from.
+Sourcing is free and ToS-safe throughout: official filings and public pages,
+never scraped or paywalled data.
 
-A Story that fails any of nine checks doesn't get assigned, because a spec an
-agent has to guess at produces confident, plausible, wrong work:
+In the six-stage model above, that's Ground's market lane plus most of Decide.
 
-1. Acceptance criteria in **EARS** (*Easy Approach to Requirements Syntax*) —
-   `WHEN <trigger> THE SYSTEM SHALL <response>`, `IF <condition> THEN…`,
-   `WHILE <state>…`. No "should", no "handle gracefully"
-2. Every criterion independently verifiable
-3. Open questions resolved, or deferred with an owner
-4. **Non-goals stated** — the highest-leverage defence against agent scope creep
-5. Touch surface named, or a spike declared
-6. Test strategy stated and locally runnable
-7. Constitution inherited — standards referenced, not restated
-8. Rollback or flag plan
-9. Traceability chain intact — Story → Unit → Intent → Decision Record → signal IDs
+**What doesn't exist yet.** Frame, Ground's signal and system lanes, the
+Decision Record, Define, Assign, Reconcile. Seven of the eight commands.
+See [ROADMAP.md](ROADMAP.md) for the build order.
 
-An RFA-passing Story turns out to be precisely a well-scoped subagent task.
-That wasn't designed in; the checks that make work delegable to a person are
-the ones that make it delegable to an agent.
+So the README describes where this is going. If you install it today you get a
+research skill, not the framework.
 
-## What works today
+## Setup
 
-Forge began as a product-strategy research skill and that part is real. The
-rest is designed, not built.
-
-**Built** (`0.1.0`)
-
-- The research engine — company and strategy context, product audit,
-  competitive landscape, market trends, TAM/SAM/SOM per opportunity, and a
-  five-risk assessment weighted by company stage. This is now **Ground's
-  market lane** plus most of **Decide**
-- **Blackbox** mode (public sources only) and **Grounded** mode (internal
-  materials as source of truth), with every claim tagged by provenance
-- A six-tier evidence hierarchy and a free, ToS-safe sourcing policy —
-  official filings and public pages, never scraped or paywalled data. See
-  [`evidence-sourcing.md`](skills/forge/references/evidence-sourcing.md)
-- Two agents, five reference guides, and `/forge:research`, packaged as a plugin
-
-**Designed, not built** — see [ROADMAP.md](ROADMAP.md)
-
-- Frame and its triage · Ground's signal and system lanes · the explicit
-  judgement gate and Decision Record · Define in full · Assign · Reconcile
-- Seven of the eight commands
-
-Treat `0.1.0` as untested pending real-world QA.
-
-## Install
+Install from this repo:
 
 ```
 /plugin marketplace add ovyas/forge
 /plugin install forge@uncommon
 ```
 
-Develop against a local checkout:
+Check it loaded:
 
 ```
-claude plugin marketplace add /path/to/forge
+/plugin
+claude plugin details forge
+```
+
+`details` also shows the token cost, which is worth knowing: Forge adds about
+650 tokens to every session whether you use it or not.
+
+To work on Forge itself, point Claude Code at a local checkout:
+
+```
+git clone git@github.com:ovyas/forge.git
+claude plugin marketplace add ./forge
 claude plugin install forge@uncommon
 ```
 
-Or load it for one session without installing:
+Or load it for one session without installing anything:
 
 ```
-claude --plugin-dir /path/to/forge
+claude --plugin-dir ./forge
 ```
 
-Verify with `/plugin`, or `claude plugin details forge` for the component
-inventory and token cost.
+## Using it
 
-Forge activates on natural language — ask it to research a company, analyze a
-product's gaps, or size a market. See the trigger phrases in
-[`skills/forge/SKILL.md`](skills/forge/SKILL.md).
+You don't need the commands. Ask in plain language and the skill fires:
 
-## Commands
+```
+is there a real market for an audit-log export feature?
+what does the billing module actually do today?
+where should this product expand next?
+```
 
-Commands are for explicit control; the skill triggers on natural language.
-Lanes and passes take arguments rather than their own commands, because each
-command costs always-on context whether used or not.
+The commands are for when you want to enter at a specific point, or resume
+work from a previous session.
 
-| Command | Stage | What it does | |
+| Command | Stage | | |
 |---|---|---|---|
-| `/forge:frame` | 1 | Triage, declare a path, name a decider | planned |
-| `/forge:ground` | 2 | Run the evidence lanes the path calls for | planned |
+| `/forge:frame` | 1 | Triage, pick a route, name who decides | planned |
+| `/forge:ground` | 2 | Gather evidence across the three lanes | planned |
 | `/forge:decide` | 3 | Build the case, record the verdict | planned |
-| `/forge:define` | 4 | Shape → Prototype → Specify, ending at the RFA gate | planned |
-| `/forge:assign` | 5 | Assign passing Stories — tickets, queue, or payloads | planned |
-| `/forge:reconcile` | 6 | Outcome against prediction | planned |
-| `/forge:research` | 2 | Evidence pass — verify a claim, or explore an idea or signal theme | **works** |
-| `/forge:delta` | 2 | What the code does now, and what it must do | planned |
+| `/forge:define` | 4 | Shape, prototype, specify | planned |
+| `/forge:assign` | 5 | Hand off to tickets or a queue | planned |
+| `/forge:reconcile` | 6 | Did what we predicted happen? | planned |
+| `/forge:research` | 2 | Verify a claim, or explore an idea | **works** |
+| `/forge:delta` | 2 | What the code does now vs. what it needs to do | planned |
 
-Six stages, six commands, plus the two questions worth asking with no loop
-around them. Both of those are Ground lanes reached directly: `research` is
-the market lane, `delta` the system lane. A PM wondering whether an idea has
-legs, and an engineer asking what a module actually does today, should not
-have to know they are entering stage 2.
+Eight commands, not eighteen. An earlier draft had one per activity, which was
+unlearnable. These are the points you'd actually want to jump to.
 
-Everything else is an argument or a sentence. Passes take flags
-(`define --pass prototype`), the RFA gate is Define's exit rather than its own
-command, and "where are we on this?" or "update the TAM and trace what it
-affects" are things you say, not commands you memorize — the skill triggers on
-natural language, so that is the real front door.
+`/forge:research` has two modes. Give it a claim and it looks for evidence for
+or against. Give it an idea and it maps the space instead, then tells you
+whether it's worth taking further. It's allowed to say no, and it should.
 
-`/forge:research` carries two modes, because the two questions a PM actually
-arrives with are different shapes. **Verify** tests a claim you already have.
-**Explore** maps a space you don't — a product idea, or a theme derived from
-usage data and the sales/CS funnel — and returns a landscape plus a proposed
-triage, so it feeds Frame rather than dead-ending in a document. The mode is
-inferred from the input; `--explore`, `--verify`, and `--from-theme <id>`
-override it.
+## Credit where it's due
 
-Explore mode is the practical front door. Most product work does not start at
-Frame with a well-formed ask; it starts at "I think X might be worth doing," or
-at a pattern somebody noticed in the funnel. It is also allowed to come back
-negative — "there is nothing here" is a successful outcome, and far cheaper
-here than after Define.
-
-## Prior art
-
-Forge borrows deliberately. [AWS AI-DLC](https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/)
-for the *AI proposes, human validates* loop and the Intent → Unit of Work →
-Story vocabulary; [Kiro](https://kiro.dev/docs/specs/) for EARS notation;
-[GitHub Spec Kit](https://github.com/github/spec-kit) for the constitution;
+Forge borrows a lot. [AWS AI-DLC](https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/)
+for the idea that AI should propose and humans validate, and for the
+Intent/Unit/Story vocabulary. [Kiro](https://kiro.dev/docs/specs/) for EARS
+notation, which is the single most useful thing I've imported: acceptance
+criteria in the form `WHEN <trigger> THE SYSTEM SHALL <response>`, one behavior
+per line, so there's nothing for an agent to reinterpret.
+[Spec Kit](https://github.com/github/spec-kit) for the constitution — project
+principles written once and inherited everywhere.
 [BMAD](https://github.com/bmad-code-org/BMAD-METHOD) for role-specialized
-agents with real handoff contracts. The four risks come from
-[SVPG](https://www.svpg.com/four-big-risks/), and the PR-FAQ from Amazon's
-working-backwards process.
+agents with real handoff contracts.
+
+The four product risks are [Marty Cagan's](https://www.svpg.com/four-big-risks/).
+The PR-FAQ is Amazon's.
 
 ## License
 
