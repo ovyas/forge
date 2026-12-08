@@ -1,6 +1,6 @@
 ---
 name: forge
-allowed-tools: Read, Write, Edit, Glob, Grep, Artifact, Task, AskUserQuestion
+allowed-tools: Read, Write, Edit, Glob, Grep, Artifact, Agent, AskUserQuestion
 description: >
   This skill should be used when the user asks to "forge",
   "research company {x}", "what product(s) does the company have?",
@@ -70,7 +70,7 @@ Before starting the full workflow, check whether a Forge artifact already exists
    - **Incorporate internal materials** — the user now has internal content to add, flipping the document from Blackbox to Grounded mode
    - **Apply board-review feedback** — fold in accepted directives from a `/forge:board-review` run
    - **Update company stage** — the company has moved stages (e.g. closed a funding round), which reweights the risk framework
-3. **Edit surgically.** Invoke the `forge-revision` agent with the specific directive. Only the affected sections change — everything else is preserved untouched.
+3. **Edit surgically.** Invoke the `forge:revision` agent with the specific directive. Only the affected sections change — everything else is preserved untouched.
 4. **Republish and review.** Republish the artifact in place (same link) and increment the version — minor bump for content edits, major bump for a structural change (opportunity added/removed, mode or stage change). Present what changed to the user.
 
 If the user explicitly asks to start a new Forge document rather than revise, proceed with the full workflow below even if a prior artifact exists.
@@ -95,7 +95,7 @@ Do not proceed until company name, goal, and scope are answered. Everything else
 
 ### Phase 1: Company & Strategy Context
 
-Invoke the `forge-researcher` agent via Task, passing the company name, scope, and any Tier 0 answers from Phase 0. The agent walks the evidence hierarchy (Tiers 1–5) and returns:
+Invoke the `forge:researcher` agent via the Agent tool, passing the company name, scope, and any Tier 0 answers from Phase 0. The agent walks the evidence hierarchy (Tiers 1–5) and returns:
 
 - The company's stated or implied strategy (mission, strategic pillars, business model)
 - Funding status and, if venture-backed, the lead investor(s) and their public commentary
@@ -116,7 +116,7 @@ See `references/product-audit.md`. In Grounded mode, check internal materials fi
 
 ### Phase 3: Competitive Landscape
 
-1. Identify named competitors — start from what the user provided at intake, then expand via `forge-researcher`.
+1. Identify named competitors — start from what the user provided at intake, then expand via `forge:researcher`.
 2. Build a positioning map — the 2–3 axes that best differentiate players in this space, and where each one sits.
 3. Compare features and pricing where evidence supports it.
 4. Find analogous-company patterns — comparable companies that pursued a similar expansion, and what happened. This is reference-class reasoning that feeds Phase 5, not just a competitor list.

@@ -1,0 +1,16 @@
+{
+  "name": "uncommon",
+  "description": "Product strategy and product-development-lifecycle plugins for Claude Code.",
+  "owner": {
+    "name": "Om Vyas"
+  },
+  "plugins": [
+    {
+      "name": "forge",
+      "source": ".",
+      "description": "Evidence-grounded product strategy research — research a company's product, competitors, market, and investors, then synthesize a sized, risk-rated view of where the product should go next.",
+      "category": "product",
+      "tags": ["product-strategy", "market-research", "competitive-analysis", "ai-dlc"]
+    }
+  ]
+}

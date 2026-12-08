@@ -1,0 +1,19 @@
+{
+  "name": "forge",
+  "displayName": "Forge",
+  "version": "0.1.0",
+  "description": "Evidence-grounded product strategy research for Claude Code — research a company's product, competitors, market, and investors, then synthesize a sized, risk-rated view of where the product should go next.",
+  "author": {
+    "name": "Om Vyas"
+  },
+  "repository": "https://github.com/ovyas/forge",
+  "license": "MIT",
+  "keywords": [
+    "product-strategy",
+    "product-management",
+    "market-research",
+    "competitive-analysis",
+    "market-sizing",
+    "ai-dlc"
+  ]
+}

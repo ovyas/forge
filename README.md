@@ -1,82 +1,203 @@
 # Forge
 
-Evidence-grounded product strategy research for Claude Code — point Forge at a
-company and it researches the product, the competitors, the market, and (if
-venture-backed) the investors behind it, then synthesizes a sized, risk-rated
-point of view on where the product should go next.
+**The stage before the spec.** Every AI-native development lifecycle —
+AWS AI-DLC, GitHub Spec Kit, Kiro, BMAD — starts at *business intent already
+granted*. None of them ask whether the thing is worth building, and none read
+the system before deciding. Forge is the part that comes first: evidence to
+case to judgement to a spec an agent can actually execute.
 
-## What It Does
+A Claude Code plugin.
 
-A product strategy without evidence is a guess. Forge starts from research —
-the company's own public presence, investor commentary, competitive
-positioning, market and industry data — and builds an opportunity thesis
-grounded in that evidence, not vibes.
+> **Interim README.** Forge is mid-transition from a product-strategy research
+> skill into the full framework described below. [What works today](#what-works-today)
+> is explicit about which parts are built and which are designed. Expect this
+> document to change.
 
-**Two modes:**
+## The gap
 
-- **Blackbox** (default) — an outsider's view, built entirely from public
-  sources. No internal access assumed.
-- **Grounded** — point Forge at a folder of internal materials (strategy
-  docs, roadmaps, internal metrics) and it treats those as source of truth.
-  External research is used to corroborate or challenge what's there, not
-  replace it. Every claim in the output is tagged by which mode produced it.
+| | AI-DLC | Spec Kit | Kiro | BMAD | Forge |
+|---|---|---|---|---|---|
+| Live signal intake | — | — | — | — | **owns** |
+| Market & competitive research | — | — | — | thin | **owns** |
+| Business case & sizing | — | — | — | thin | **owns** |
+| Go / no-go with a kill record | — | — | — | — | **owns** |
+| Current-system delta analysis | partial | partial | partial | partial | **owns** |
+| PRD · stories · acceptance criteria | full | full | full | full | **owns** |
+| Technical architecture | full | full | full | full | defers |
+| Implementation | full | full | full | full | defers |
+| Post-ship reconciliation | — | — | — | — | **owns** |
 
-**Evidence hierarchy**, in priority order:
+Forge ends where those tools begin, and emits what their intake already
+expects — Units, Stories, and acceptance criteria. An organization running
+AI-DLC or Kiro gains Forge without changing anything downstream.
 
-1. **User-supplied at intake** — direct answers, ground truth
-2. **Internal materials** — if supplied, triggers Grounded mode
-3. **VC/investor public content** — if the company is venture-backed
-4. **Company's own public presence** — site, product docs, press, job
-   postings (open roles are a real roadmap signal)
-5. **Competitive & industry/market sources**
-6. **General web research** — fills whatever's left
+## Six stages
 
-All evidence-gathering follows a free, ToS-safe sourcing policy: official
-filings and public pages, never scraped or paywalled data. See
-[`references/evidence-sourcing.md`](.claude/skills/forge/references/evidence-sourcing.md).
+| | Stage | Role | Done when |
+|---|---|---|---|
+| 1 | **Frame** | Triage the ask, declare a path, name a decider | A path is declared and a decider is named |
+| 2 | **Ground** | Establish what's true — three lanes: signal, market, system | Every claim the case rests on has a source and tier, or is marked a gap |
+| 3 | **Decide** | Build the case, record a verdict against it | A verdict carries a name and a date, and the no-go condition is written down |
+| 4 | **Define** | Shape → Prototype → Specify | Every Story passes all nine Ready-for-Agent checks |
+| 5 | **Assign** | Hand the spec to whoever implements it | Every passing Story has a ticket, an assignee, and a link back to its Decision Record |
+| 6 | **Reconcile** | Compare what happened to what was predicted | The difference is written down — including when they match |
 
-## Workflow
+**Reconcile is what makes this a cycle rather than a funnel.** None of the
+reference methodologies close the loop; nothing checks whether the shipped
+thing moved the metric the case promised. Its output re-enters Ground, so the
+next ask is argued against a record of how the last one landed.
 
-1. **Intake** — company name, your goal, company stage, any news/updates or
-   internal materials you already have, scope, known competitors, focus
-   angle, time horizon. Asked directly; inferred (from funding research)
-   only when left blank.
-2. **Company & strategy context**
-3. **Product audit** — capability inventory, gaps, real customer-voice
-   evidence (skipped when there's no existing product yet — the
-   idea-validation case)
-4. **Competitive landscape** — positioning, analogous-company pattern
-   matching
-5. **Market & industry trends**
-6. **Opportunity synthesis** — TAM/SAM/SOM per opportunity, a five-risk
-   assessment (market/timing, adoption, execution, competitive,
-   regulatory/compliance) weighted by company stage, with a regulatory
-   floor in regulated industries
-7. **Publish** — a browser-viewable artifact, versioned and updated in place
-   on revision
+## Three paths
+
+Not every ask earns six stages. A framework that puts a market-sizing exercise
+in front of a CSV escaping bug deserves to be abandoned. Two questions at
+Frame pick the route:
+
+- **Is the correct behavior already settled** — by a promise, a spec, a
+  regulation, a contract?
+- **Where does the uncertainty live** — in the system, or in the market?
+
+| Path | For | Runs |
+|---|---|---|
+| **Trace** | Bugs, regressions, compliance mandates | System lane only · severity call · full Define |
+| **Weigh** | Enhancements, performance, tech debt, migrations | System + scoped market · case-lite, one decider · full Define |
+| **Full** | New capabilities, new products, market entry | All three lanes · PR-FAQ + full gate · full Define |
+
+A third question — *if this is wrong, what does it cost to undo?* — sets how
+much ceremony the path gets. **Ceremony scales with reversibility and blast
+radius, never with story points.**
+
+Paths are a starting hypothesis, not a verdict. The most valuable thing the
+loop does is catch an ask that isn't what it was filed as: a reported bug that
+turns out to be a missing capability, or an "enhancement" that only pays off
+for a segment you don't serve. Asks that close without being built get
+counted — a loop that regularly closes asks is paying for itself.
+
+## Two delivery modes
+
+The spec pack is **byte-identical in both**. Mode is a late-binding decision
+made at Assign, chosen per ask, not once per organization.
+
+| | Handoff | Resident |
+|---|---|---|
+| Who implements | Another AI-DLC — Kiro, Q Developer, Linear coding sessions, another team | Claude Code |
+| Assign writes | Tickets, or payload files | A local work queue |
+| Fits | A team with ticketing and parallel work | A solo builder or small team |
+
+Because the format is shared, switching costs nothing in either direction, and
+both can run at once — a Trace-path bug resident, a Full-path capability handed
+off. Handoff is the mode that matters more: it's what makes Forge useful to
+people who don't use Claude Code at all.
+
+## The Ready-for-Agent contract
+
+A Story that fails any of nine checks doesn't get assigned, because a spec an
+agent has to guess at produces confident, plausible, wrong work:
+
+1. Acceptance criteria in **EARS** (*Easy Approach to Requirements Syntax*) —
+   `WHEN <trigger> THE SYSTEM SHALL <response>`, `IF <condition> THEN…`,
+   `WHILE <state>…`. No "should", no "handle gracefully"
+2. Every criterion independently verifiable
+3. Open questions resolved, or deferred with an owner
+4. **Non-goals stated** — the highest-leverage defence against agent scope creep
+5. Touch surface named, or a spike declared
+6. Test strategy stated and locally runnable
+7. Constitution inherited — standards referenced, not restated
+8. Rollback or flag plan
+9. Traceability chain intact — Story → Unit → Intent → Decision Record → signal IDs
+
+An RFA-passing Story turns out to be precisely a well-scoped subagent task.
+That wasn't designed in; the checks that make work delegable to a person are
+the ones that make it delegable to an agent.
+
+## What works today
+
+Forge began as a product-strategy research skill and that part is real. The
+rest is designed, not built.
+
+**Built** (`0.1.0`)
+
+- The research engine — company and strategy context, product audit,
+  competitive landscape, market trends, TAM/SAM/SOM per opportunity, and a
+  five-risk assessment weighted by company stage. This is now **Ground's
+  market lane** plus most of **Decide**
+- **Blackbox** mode (public sources only) and **Grounded** mode (internal
+  materials as source of truth), with every claim tagged by provenance
+- A six-tier evidence hierarchy and a free, ToS-safe sourcing policy —
+  official filings and public pages, never scraped or paywalled data. See
+  [`evidence-sourcing.md`](skills/forge/references/evidence-sourcing.md)
+- Four agents, six reference guides, five commands, packaged as a plugin
+
+**Designed, not built** — see [ROADMAP.md](ROADMAP.md)
+
+- Frame and its triage · Ground's signal and system lanes · the explicit
+  judgement gate and Decision Record · Define in full · Assign · Reconcile
+- Eleven of the sixteen commands
+
+Treat `0.1.0` as untested pending real-world QA.
+
+## Install
+
+```
+/plugin marketplace add ovyas/forge
+/plugin install forge@uncommon
+```
+
+Develop against a local checkout:
+
+```
+claude plugin marketplace add /path/to/forge
+claude plugin install forge@uncommon
+```
+
+Or load it for one session without installing:
+
+```
+claude --plugin-dir /path/to/forge
+```
+
+Verify with `/plugin`, or `claude plugin details forge` for the component
+inventory and token cost.
+
+Forge activates on natural language — ask it to research a company, analyze a
+product's gaps, or size a market. See the trigger phrases in
+[`skills/forge/SKILL.md`](skills/forge/SKILL.md).
 
 ## Commands
 
-| Command | What it does |
-|---|---|
-| `/forge:research [question]` | Standalone evidence deep-dive on a specific claim |
-| `/forge:board-review` | On-demand board member/partner stress test of the 12–18 month plan |
-| `/forge:revise [directive]` | Apply a directive, tracing cascading effects, surgical edit |
-| `/forge:export` | Push the artifact to Google Doc/Notion if available |
-| `/forge:brief` | Generate a separate condensed artifact distilled from the full document |
+Commands are for explicit control; the skill triggers on natural language.
+Lanes and passes take arguments rather than their own commands, because each
+command costs always-on context whether used or not.
 
-## Installation
+| Command | Stage | What it does | |
+|---|---|---|---|
+| `/forge:frame` | 1 | Triage, declare a path, name a decider | planned |
+| `/forge:ground` | 2 | Run the evidence lanes the path calls for | planned |
+| `/forge:decide` | 3 | Build the case, record the verdict | planned |
+| `/forge:define` | 4 | Shape → Prototype → Specify | planned |
+| `/forge:prototype` | 4 | Wireframe, then a clickable prototype | planned |
+| `/forge:assign` | 5 | Assign passing Stories — tickets, queue, or payloads | planned |
+| `/forge:reconcile` | 6 | Outcome against prediction | planned |
+| `/forge:research` | 2 | Standalone evidence deep-dive on one claim | **works** |
+| `/forge:board-review` | 3 | Adversarial stress test of the 12–18 month plan | **works** |
+| `/forge:revise` | — | Apply a directive, trace cascading effects, edit surgically | **works** |
+| `/forge:brief` | — | Condensed artifact distilled from the full document | **works** |
+| `/forge:export` | — | Push to Google Doc or Notion where available | **works** |
+| `/forge:delta` | 2 | What the code does now, and what it must do | planned |
+| `/forge:status` | — | Where this ask is, what's next, what's blocking | planned |
+| `/forge:trace` | — | Follow the chain either direction | planned |
+| `/forge:ready` | 4 | Run the RFA contract against a Story | planned |
 
-Copy `.claude/` into your project root. Forge activates automatically when
-you ask to research a company, analyze a product's gaps, size a market, or
-similar — see the trigger phrases in
-[`.claude/skills/forge/SKILL.md`](.claude/skills/forge/SKILL.md).
+## Prior art
 
-## Status
-
-First full version complete — SKILL.md, all four agents, all six reference
-guides, and all five companion commands have real content, validation is in progress (against a real company use-case) treat this as
-an untested v1 pending real-world QA.
+Forge borrows deliberately. [AWS AI-DLC](https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/)
+for the *AI proposes, human validates* loop and the Intent → Unit of Work →
+Story vocabulary; [Kiro](https://kiro.dev/docs/specs/) for EARS notation;
+[GitHub Spec Kit](https://github.com/github/spec-kit) for the constitution;
+[BMAD](https://github.com/bmad-code-org/BMAD-METHOD) for role-specialized
+agents with real handoff contracts. The four risks come from
+[SVPG](https://www.svpg.com/four-big-risks/), and the PR-FAQ from Amazon's
+working-backwards process.
 
 ## License
 

@@ -1,5 +1,5 @@
 ---
-name: forge-researcher
+name: researcher
 description: >
   Evidence-gathering agent for the Forge skill. Walks the Tier 0-5 evidence
   hierarchy (company/strategy context, investor/VC content, competitive

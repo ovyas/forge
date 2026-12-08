@@ -1,5 +1,5 @@
 ---
-name: forge-brief
+name: brief
 description: >
   Thin, intentionally decoupled agent for the Forge skill. Reads the current
   strategy artifact and distills it into a separate, shorter condensed

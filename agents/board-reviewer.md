@@ -1,5 +1,5 @@
 ---
-name: forge-board-reviewer
+name: board-reviewer
 description: >
   On-demand adversarial stress-test agent for the Forge skill. A single
   board member/partner (VC or PE) perspective challenging a draft
