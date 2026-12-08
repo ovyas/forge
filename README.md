@@ -97,12 +97,17 @@ never scraped or paywalled data.
 
 In the six-stage model above, that's Ground's market lane plus most of Decide.
 
-**What doesn't exist yet.** Frame, Ground's signal and system lanes, the
-Decision Record, Define, Assign, Reconcile. Seven of the eight commands.
-See [ROADMAP.md](ROADMAP.md) for the build order.
+**Also working.** Frame and Decide. `/forge:frame` triages a request, picks a
+route, names who decides, and writes a charter. `/forge:decide` builds the case
+at whatever depth the route calls for, works six gate questions adversarially,
+and records a verdict with the condition that would have made it a no.
 
-So the README describes where this is going. If you install it today you get a
-research skill, not the framework.
+**What doesn't exist yet.** Ground's signal and system lanes, Define, Assign,
+Reconcile. Five of the eight commands. See [ROADMAP.md](ROADMAP.md) for the
+build order.
+
+So you can run the judgement half of the loop today. The definition half, the
+part that produces specs for coding agents, isn't built.
 
 ## Setup
 
@@ -152,9 +157,9 @@ work from a previous session.
 
 | Command | Stage | | |
 |---|---|---|---|
-| `/forge:frame` | 1 | Triage, pick a route, name who decides | planned |
+| `/forge:frame` | 1 | Triage, pick a route, name who decides | **works** |
 | `/forge:ground` | 2 | Gather evidence across the three lanes | planned |
-| `/forge:decide` | 3 | Build the case, record the verdict | planned |
+| `/forge:decide` | 3 | Build the case, record the verdict | **works** |
 | `/forge:define` | 4 | Shape, prototype, specify | planned |
 | `/forge:assign` | 5 | Hand off to tickets or a queue | planned |
 | `/forge:reconcile` | 6 | Did what we predicted happen? | planned |

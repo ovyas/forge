@@ -3,12 +3,15 @@
 Seven increments, each one leaving Forge in a working state. Sequenced so
 everything needing no credentials lands before anything that does.
 
-**A + B + C is the first genuinely useful milestone** — the Trace path end to
-end, minus the ticket write. Trace is where most of the volume is.
+**A is done.** The judgement half of the loop runs: triage a request, route
+it, build a case at the right depth, and record a verdict somebody owns.
+
+**B + C completes the first useful milestone** — the Trace path end to end,
+minus the ticket write. Trace is where most of the volume is.
 
 | | Delivers | New dependency |
 |---|---|---|
-| **A** | Restructure around the six stages. Add **Frame** with triage, and **Decide** with the Decision Record. The existing research engine becomes Ground's market lane, unchanged | none |
+| **A** | ✅ **Done.** Six-stage structure, **Frame** with triage and a charter, **Decide** with the gate questions and a Decision Record. The research engine became Ground's market lane, unchanged | none |
 | **B** | **Ground's system lane.** The delta statement — what the code does today, cited to files and tests; blast radius; promotion/demotion triggers | none |
 | **C** | **Define.** Shape pass with the state and copy inventories, Prototype pass, Specify pass with EARS, and the RFA contract as a runnable gate | none |
 | **D** | **Ground's signal lane** over file ingest. Signal schema, dedupe, theme clustering, the Tier 1a/1b/1c split | none |
