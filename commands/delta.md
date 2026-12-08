@@ -48,9 +48,15 @@ it cannot modify the codebase it reads. Persist its output yourself.
 
 ## Writing it
 
-Write the delta statement to `.forge/<slug>/delta.md`, where `<slug>` matches
-the charter's directory if one exists, or a short kebab-case name derived from
-the request otherwise.
+Where it goes depends on the project's conventions — read
+`.forge/conventions.md` if it exists, or detect per
+`references/conventions.md`.
+
+- **Project has a spec convention** — the delta belongs *in* the house spec,
+  usually under its problem or design section. A statement of current behavior
+  is exactly what those sections are for, and a separate delta file would be
+  the extra document `references/conventions.md` warns about.
+- **No convention** — write `.forge/<slug>/delta.md`.
 
 Keep the five fields from `references/delta-statement.md`: Today, Asked, Delta,
 Blast radius, Unknowns. Preserve every citation the surveyor returned, and
@@ -67,9 +73,14 @@ Then the delta itself, then unknowns. If an unknown needs a human, name who
 and what to ask. If it needs a spike, say what the spike would resolve.
 
 If a re-route is warranted, say so and recommend it. Don't silently rewrite
-`charter.md` — a request filed as a bug that turns out to be a feature is
+the charter — a request filed as a bug that turns out to be a feature is
 information worth keeping, so a re-route records what changed and why rather
 than overwriting the original call.
+
+Where the project keeps an outcome or retro section on shipped specs, note
+anything the survey found that belongs there. A project already practising
+that is doing Reconcile, and the delta is often where the evidence for it
+surfaces first.
 
 ## Then stop
 

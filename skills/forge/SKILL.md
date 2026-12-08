@@ -94,12 +94,30 @@ ROADMAP).
   record a verdict. Writes `decision-record.md`. See
   `references/decision-record.md`.
 
+### Conventions come first
+
+Before writing anything into a repository, find out whether it already has a
+way of doing this. Many projects have their own spec directory, decision
+records, numbering scheme and acceptance-criteria format — and where they do,
+**Forge adopts theirs rather than adding a second system.** See
+`references/conventions.md`.
+
+The rule that matters most: *don't become another document.* A project with a
+stated precedence order between its documents does not need a competitor to
+it, and the newest document is the one nobody updates. Forge's stages map onto
+house artifacts — the delta into the spec's problem section, the verdict into
+the decision-record directory, Reconcile into whatever outcome section already
+exists.
+
+Detection is cached in `.forge/conventions.md`, which is configuration rather
+than a document: it records where things go, never what was decided.
+
 ### Working directory
 
-Everything Forge produces for one request lives in `.forge/<slug>/` inside the
-repository — charter, delta, research, decision record, and later the spec
-pack. Keeping it in the repo is deliberate: these records are meant to be
-reviewable in a pull request next to the change they justify.
+Only when a project has no convention of its own does Forge use its own
+layout: `.forge/<slug>/` holding charter, delta, research and decision record
+together, in the repository so the records are reviewable in a pull request
+next to the change they justify.
 
 Standalone research with no charter is the exception and persists to
 `./research/`, since explore mode usually runs before there's a request at
@@ -212,6 +230,7 @@ Share the published link with the user and summarize what was produced. Before t
 
 Reference guides in `references/`:
 
+- `conventions.md` — detecting and adopting a project's existing convention
 - `triage.md` — the three triage questions, the four routes, and re-routing
 - `delta-statement.md` — the five fields, citation discipline, re-route signals
 - `decision-record.md` — verdict types, required fields, the no-go condition

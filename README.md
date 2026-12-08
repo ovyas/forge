@@ -109,9 +109,17 @@ In the six-stage model above, that's Ground's market lane plus most of Decide.
   six gate questions adversarially, and records a verdict along with the
   condition that would have made it a no.
 
-Everything for one request lands in `.forge/<slug>/` in your repo — charter,
-delta, research, decision record. That's on purpose: these records should be
-reviewable in a pull request next to the change they justify.
+If your project already has a spec directory, decision records, and a
+numbering scheme, Forge uses yours. It reads a couple of your existing specs,
+works out the format, and writes in it — including your identity scheme and
+your acceptance-criteria style. The one rule it holds to is not becoming
+another document: a project with a stated order of precedence between its docs
+doesn't need a competitor to it, so the delta goes into your spec's problem
+section and the verdict into your decision-record directory.
+
+Only when a project has nothing does Forge use its own layout, `.forge/<slug>/`
+in the repo, so the records are reviewable in a pull request next to the change
+they justify.
 
 **What doesn't exist yet.** Ground's signal lane, Define, Assign, Reconcile.
 Four of the eight commands. See [ROADMAP.md](ROADMAP.md) for the build order.

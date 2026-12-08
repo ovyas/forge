@@ -44,15 +44,36 @@ If the person asking is also the only possible decider, say so plainly rather
 than recording a gate that can't fail. Suggest naming an advisor, a
 co-founder, or whoever else can genuinely say no.
 
+## Detect the project's conventions first
+
+Before writing anything, find out whether this project already has a way of
+doing this. Read `references/conventions.md` and work its detection list:
+spec directory, decision records, constitution, identity scheme, criteria
+style, outcome practice, stated precedence.
+
+If `.forge/conventions.md` already exists, read it and skip detection.
+Otherwise detect, **show the user what you found**, and cache it there once
+they confirm. Detection from a handful of files will get something wrong, and
+the cheapest moment to fix that is before anything is written in the wrong
+place.
+
+This matters more than it sounds. A project with its own spec and
+decision-record convention does not need a second one, and the rule is to
+adopt theirs — including their numbering, their criteria format, and their
+words. Forge's own layout is a fallback for projects that have nothing.
+
 ## Write the charter
 
-Everything Forge produces for a request lives in one directory:
-`.forge/<slug>/`, where `<slug>` is a short kebab-case name derived from the
-request. The charter, the delta, the decision record, and later the spec pack
-all go there. Keep it in the repository rather than outside it — these records
-are meant to be reviewable in a pull request alongside the change they justify.
+Where the charter goes depends on what you detected:
 
-Write `.forge/<slug>/charter.md`:
+- **Project has a convention** — put the route, decider and reversibility into
+  the house artifact. Usually that means frontmatter or a short section on the
+  house spec, or the ticket. Do not create a parallel charter file.
+- **Project has no convention** — write `.forge/<slug>/charter.md`, where
+  `<slug>` is a short kebab-case name from the request. The delta, decision
+  record and spec pack join it there.
+
+Either way, the charter records:
 
 - The request, restated in one sentence
 - Who's deciding, and by when
@@ -66,8 +87,9 @@ Write `.forge/<slug>/charter.md`:
 - Mode: Blackbox or Grounded, if internal materials were supplied
 - Any Tier 0 facts the user supplied that research won't find
 
-If an existing `.forge/<slug>/` already matches this request, read it and ask
-whether to update it rather than creating a near-duplicate.
+If a record for this request already exists — in `.forge/<slug>/` or in the
+project's own spec directory — read it and ask whether to update it rather
+than creating a near-duplicate.
 
 ## Then stop
 

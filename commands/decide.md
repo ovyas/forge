@@ -14,8 +14,11 @@ available and you want the case circulated first.
 
 ## Before starting
 
-Read `.forge/<slug>/charter.md` for the route, the decider, and the
-reversibility rating. If there's no charter, run Frame first — Decide without a
+Read `.forge/conventions.md` first if it exists — it says where this project
+keeps decision records and in what format. If it doesn't exist, detect per
+`references/conventions.md` before writing anything.
+
+Read the charter for the route, the decider, and the reversibility rating. If there's no charter, run Frame first — Decide without a
 route doesn't know how much process to apply, and without a named decider it
 produces a document rather than a decision.
 
@@ -70,10 +73,17 @@ field people skip and the one that makes the rest honest.
 
 ## Record it
 
-Write `.forge/<slug>/decision-record.md` with every required field from
+Write the verdict where this project keeps decision records — its own
+directory and format if it has one, `.forge/<slug>/decision-record.md` if not.
+In the house format, keep every required field from
 `references/decision-record.md`: date, decider, verdict, the no-go condition,
 four risks with owners, the gate questions, success metric and baseline on go,
 named dissent, revisit triggers, and links to the evidence.
+
+If the house format has no place for the no-go condition, add it rather than
+dropping it. That is the one field worth extending a convention for — a
+decision record without it cannot be checked later, and Reconcile has nothing
+to compare against.
 
 Record dissent by name and position. "Some concern about timeline" is weather;
 "the engineering lead thinks the migration is a quarter, not a sprint" is
