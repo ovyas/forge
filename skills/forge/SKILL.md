@@ -93,6 +93,9 @@ ROADMAP).
 - **Decide** (`/forge:decide`) — build the case, work the gate questions,
   record a verdict. Writes `decision-record.md`. See
   `references/decision-record.md`.
+- **Define** (`/forge:define`) — turn a verdict into a spec an agent can
+  execute, or `--audit` an existing spec against the Ready-for-Agent contract.
+  See `references/rfa-contract.md` and `references/state-inventory.md`.
 
 ### Conventions come first
 
@@ -224,6 +227,7 @@ Share the published link with the user and summarize what was produced. Before t
 - `/forge:frame [request]` — stage 1. Triage, route, decider, charter
 - `/forge:delta [area]` — stage 2, system lane. What the code does vs. needs to do
 - `/forge:decide [--case-only]` — stage 3. Case, gate questions, verdict
+- `/forge:define [--audit <spec>]` — stage 4. Author a spec, or audit one
 - `/forge:research [input]` — standalone evidence pass, in one of two modes. **Verify** (the default) tests a claim you already have. **Explore** maps a space you don't — an idea, a hunch, or a theme from internal signals — and returns a landscape plus a proposed triage rather than a verdict on a claim. The mode is inferred from the input; `--explore`, `--verify`, and `--from-theme <id>` override it. Explore mode runs before there is an ask and feeds intake rather than requiring it.
 
 ## Additional Resources
@@ -231,6 +235,8 @@ Share the published link with the user and summarize what was produced. Before t
 Reference guides in `references/`:
 
 - `conventions.md` — detecting and adopting a project's existing convention
+- `rfa-contract.md` — the nine checks, EARS patterns, and audit discipline
+- `state-inventory.md` — the states to walk, durable IDs, auditing for gaps
 - `triage.md` — the three triage questions, the four routes, and re-routing
 - `delta-statement.md` — the five fields, citation discipline, re-route signals
 - `decision-record.md` — verdict types, required fields, the no-go condition

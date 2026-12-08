@@ -108,6 +108,11 @@ In the six-stage model above, that's Ground's market lane plus most of Decide.
 - `/forge:decide` builds the case at whatever depth the route calls for, works
   six gate questions adversarially, and records a verdict along with the
   condition that would have made it a no.
+- `/forge:define` turns a verdict into a spec, or audits one you already have.
+  `--audit <path>` is the useful one if you already write specs: it reads the
+  spec and its siblings, works nine checks, and reports what would stop an
+  agent executing it — unverifiable criteria, missing states, absent non-goals.
+  It reports and never edits.
 
 If your project already has a spec directory, decision records, and a
 numbering scheme, Forge uses yours. It reads a couple of your existing specs,
@@ -121,8 +126,8 @@ Only when a project has nothing does Forge use its own layout, `.forge/<slug>/`
 in the repo, so the records are reviewable in a pull request next to the change
 they justify.
 
-**What doesn't exist yet.** Ground's signal lane, Define, Assign, Reconcile.
-Four of the eight commands. See [ROADMAP.md](ROADMAP.md) for the build order.
+**What doesn't exist yet.** Ground's signal lane, Define's prototype pass,
+Assign, Reconcile. Three of the eight commands. See [ROADMAP.md](ROADMAP.md) for the build order.
 
 So the judgement half of the loop runs today. The definition half, the part
 that produces specs for coding agents, isn't built.
@@ -178,7 +183,7 @@ work from a previous session.
 | `/forge:frame` | 1 | Triage, pick a route, name who decides | **works** |
 | `/forge:ground` | 2 | Gather evidence across the three lanes | planned |
 | `/forge:decide` | 3 | Build the case, record the verdict | **works** |
-| `/forge:define` | 4 | Shape, prototype, specify | planned |
+| `/forge:define` | 4 | Author a spec, or audit one against the contract | **works** |
 | `/forge:assign` | 5 | Hand off to tickets or a queue | planned |
 | `/forge:reconcile` | 6 | Did what we predicted happen? | planned |
 | `/forge:research` | 2 | Verify a claim, or explore an idea | **works** |
