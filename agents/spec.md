@@ -28,9 +28,11 @@ checkboxes, and links tickets in frontmatter, do all three.
 
 Work in this order:
 
-0. **Write into the template in force.** You are told which it is. Match its
+0. **Read the template file you were given, then write into it.** Match its
    sections, order and frontmatter fields exactly; do not add sections it does
-   not have, and do not silently drop ones it requires.
+   not have, and do not silently drop ones it requires. Forge's default carries
+   HTML comments explaining which contract check each section serves — use them
+   while drafting, and strip them from the output.
 1. **Enumerate the states** before writing any criteria. Walk
    `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/state-inventory.md` and list what applies, giving each a
    durable ID. Record deliberate exclusions — "no offline handling, admin-only
@@ -51,9 +53,11 @@ codebase.
 
 ## Audit mode
 
-You are given an existing spec, plus **the template in force and which of
-three sources it came from** — an explicit template the project maintains, a
-shape inferred from existing specs, or Forge's default. Read the spec
+You are given an existing spec, plus **the path to the template in force and
+which source it came from** — supplied at invocation, adopted by the project at
+`.forge/template.md`, maintained by the project elsewhere, or Forge's default
+at `${CLAUDE_PLUGIN_ROOT}/skills/forge/templates/spec.md`. Read the template
+file; do not assume its contents. Read the spec
 critically and report what would stop an agent from executing it, or stop a
 human from knowing whether it's done.
 

@@ -1,6 +1,6 @@
 ---
 description: Turn a decision into a spec an agent can execute, or audit an existing spec against the Ready-for-Agent contract. Stage 4 of the loop.
-argument-hint: [--audit <path to spec>] or [--pass shape|spec]
+argument-hint: [--audit <path>] [--template <path>] [--pass shape|spec]
 ---
 
 Run Define. $ARGUMENTS
@@ -18,11 +18,16 @@ doesn't require a charter, a decision record, or anything else from Forge —
 point it at a file and it works.
 
 1. Read the project's conventions, per `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/conventions.md`.
-2. **Resolve the template in force**, per `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/handoff-template.md`:
-   an explicit template file the project maintains, a shape inferred from two
-   or three existing specs, or Forge's default if the project has neither.
-   State which of the three you used — the reader needs to know what standard
-   was applied before they act on the findings.
+2. **Resolve the template**, per `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/handoff-template.md`. In order:
+   `--template <path>` if given, then `.forge/template.md`, then a template the
+   project already maintains, then Forge's default at
+   `${CLAUDE_PLUGIN_ROOT}/skills/forge/templates/spec.md`. Stop at the first
+   that resolves, and **say which one you used** — the reader needs to know what
+   standard was applied before acting on findings.
+
+   If the project has specs but no template file, do not invent a standard
+   silently: read two or three, show the shape you infer as a proposed
+   template, and offer to write it to `.forge/template.md`.
 3. Invoke `forge:spec` via the Agent tool (`subagent_type: "forge:spec"`) in
    audit mode, passing the spec path, the resolved template and its source,
    the sibling examples, and the constitution's location.
@@ -89,14 +94,15 @@ The project's own spec directory and format if it has one, per
 `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/conventions.md`. Match the numbering, the frontmatter, the criteria
 style. `.forge/<slug>/` only when the project has no convention.
 
-**Author into the template in force**, resolved the same way as in audit mode.
-On Forge's default, the sections are listed in `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/handoff-template.md`
-and exist to satisfy the nine contract checks — so a spec authored into it
-should pass the contract by construction rather than by luck.
+**Author into the resolved template**, same order as audit mode. Forge's
+default lives at `${CLAUDE_PLUGIN_ROOT}/skills/forge/templates/spec.md` — read
+it rather than reconstructing it; its fourteen sections exist to satisfy the
+nine contract checks, so a spec written into it passes the contract by
+construction rather than by luck.
 
-If the project has no template and the user wants one, offer to write Forge's
-default to `.forge/template.md` so the project owns it from then on. Never
-write a template as a side effect of authoring or auditing.
+Offer to copy whichever template was used to `.forge/template.md` so the
+project owns its shape from then on. Never write a template as a side effect of
+authoring or auditing — offer, and let a human decide.
 
 Never create a parallel spec next to a project's existing one. If what Forge
 produced doesn't fit the house format, that's a finding to raise, not a reason

@@ -239,7 +239,12 @@ relative path resolves to nothing and the guide is silently skipped —
 `${CLAUDE_PLUGIN_ROOT}` is substituted when the content loads.
 
 - `conventions.md` — detecting and adopting a project's existing convention
-- `handoff-template.md` — template precedence, and Forge's default shape
+- `handoff-template.md` — template resolution order, and the thinner-than-contract case
+- **The shipped default template** lives outside `references/`, at
+  `${CLAUDE_PLUGIN_ROOT}/skills/forge/templates/spec.md`. It is the handoff
+  shape, with each section mapped to the contract check it serves. Read it
+  rather than reconstructing it; copy it to `.forge/template.md` to adopt and
+  adapt it
 - `rfa-contract.md` — the nine checks, EARS patterns, and audit discipline
 - `state-inventory.md` — the states to walk, durable IDs, auditing for gaps
 - `triage.md` — the three triage questions, the four routes, and re-routing
