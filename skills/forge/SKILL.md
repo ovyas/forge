@@ -95,6 +95,10 @@ ROADMAP).
   `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/decision-record.md`.
 - **Define** (`/forge:define`) — turn a verdict into a spec an agent can
   execute, or `--audit` an existing spec against the Ready-for-Agent contract.
+  **Both modes settle the handoff template first and ask which to use** —
+  Forge's default, one the project maintains, one inferred from existing specs,
+  or a path the user supplies — unless `--template` was given or the project
+  has adopted `.forge/template.md`.
   See `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/rfa-contract.md` and `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/state-inventory.md`.
 
 ### Conventions come first

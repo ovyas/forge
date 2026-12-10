@@ -20,8 +20,15 @@ There is one source of truth for the shape, and it is a file you can open.
 Forge ships a default so there is always one; a project can supply its own and
 Forge will use it instead. Nothing is applied invisibly.
 
-Resolution order — **say which one you used**, because the reader needs to know
-what standard was applied before acting on findings:
+**The choice is confirmed with the user, not inferred.** Define asks which
+template to use unless it was supplied with `--template` or the project has
+already adopted one at `.forge/template.md` — see *Choosing the template* in
+the command. The order below is what applies when no one can be asked, such as
+a headless run, and in that case the output must say the template was
+auto-selected.
+
+Order, first match wins — and **always say which one was used**, because the
+reader needs to know what standard was applied before acting on findings:
 
 | | Source | Where |
 |---|---|---|
@@ -30,9 +37,13 @@ what standard was applied before acting on findings:
 | 3 | A template the project already maintains | `docs/templates/spec.md`, `TEMPLATE.md` in a spec directory, or whatever the constitution points at |
 | 4 | Forge's default | `${CLAUDE_PLUGIN_ROOT}/skills/forge/templates/spec.md` |
 
-Stop at the first one that resolves. Four sources sounds like a lot; in
-practice a project has either its own or it has none, and the first two exist
-so a template can be tried before it is committed to.
+Four sources sounds like a lot; in practice a project has either its own or it
+has none, and the first two exist so a template can be tried before it is
+committed to.
+
+Note what the first two do to the prompt: supplying `--template` or adopting
+`.forge/template.md` is itself the answer, so neither path asks again. Adopting
+is therefore the way to stop being prompted.
 
 ## Inferring a template, when a project has specs but no template file
 
