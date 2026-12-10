@@ -36,6 +36,7 @@ So Forge's stages map onto house artifacts rather than producing their own:
 | Product requirements | A brief, a PRD, a vision document the specs defer to |
 | Identity scheme | Read existing filenames. Sequential (`0004-slug`) or slug-only? Zero-padded to what width? |
 | Ticket linkage | A `linear:`, `jira:`, or `issue:` field in spec frontmatter |
+| Handoff template | A template file the project maintains, or the shape its existing specs share. See `handoff-template.md` |
 | Criteria style | The acceptance section of two or three existing specs |
 | Outcome practice | Do shipped specs carry an outcome, retro, or result section? |
 | Gates | Does the project name its review points? |

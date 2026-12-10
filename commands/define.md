@@ -17,15 +17,30 @@ This is the mode to reach for on a project that already writes specs. It
 doesn't require a charter, a decision record, or anything else from Forge —
 point it at a file and it works.
 
-1. Read the project's conventions first, per `references/conventions.md`, plus
-   two or three sibling specs. You can't tell a gap from a house convention
-   without knowing the house format.
-2. Invoke `forge:spec` via the Agent tool (`subagent_type: "forge:spec"`) in
-   audit mode, passing the spec path, the sibling examples, and the
-   constitution's location.
-3. Present the findings ranked by cost of being wrong — see the order in
+1. Read the project's conventions, per `references/conventions.md`.
+2. **Resolve the template in force**, per `references/handoff-template.md`:
+   an explicit template file the project maintains, a shape inferred from two
+   or three existing specs, or Forge's default if the project has neither.
+   State which of the three you used — the reader needs to know what standard
+   was applied before they act on the findings.
+3. Invoke `forge:spec` via the Agent tool (`subagent_type: "forge:spec"`) in
+   audit mode, passing the spec path, the resolved template and its source,
+   the sibling examples, and the constitution's location.
+4. Present the findings ranked by cost of being wrong — see the order in
    `references/rfa-contract.md`. Lead with the one that matters most, not with
    check 1.
+
+**The audit has two referents and they answer different questions.** The
+template is the shape: *is a required section missing?* The contract is the
+quality bar: *could an agent execute what's here?* Report them distinctly. A
+spec can match the template perfectly and still fail the contract, and that is
+the more common case.
+
+Where the house template is thinner than the contract — no Non-goals section,
+no rollback line — report the gap against the contract and say the template
+never asked for it. That is a finding about the template, not about whoever
+wrote the spec, and if it recurs across specs it is worth raising once rather
+than repeating.
 
 **Report, don't edit.** The agent has no write tools, and you shouldn't apply
 findings either unless asked. Offer to, separately, after the user has read
@@ -46,7 +61,7 @@ you get a spec for work that gets cancelled. If there's no delta and the
 project has existing code in the area, run `/forge:delta` first; writing a spec
 without reading the system is the gap this framework exists to close.
 
-**Pass one: shape.** Enumerate the states per
+**Pass one: shape.** Resolve the template first, then enumerate the states per
 `references/state-inventory.md`, with durable IDs. This comes before any
 criteria. Record deliberate exclusions rather than leaving them silent.
 
@@ -68,11 +83,20 @@ inventory is agreed. Until it exists, say so rather than skipping silently: the
 states get enumerated but nobody looks at them, which is where the missing ones
 usually surface.
 
-## Where it goes
+## Where it goes, and in what shape
 
 The project's own spec directory and format if it has one, per
 `references/conventions.md`. Match the numbering, the frontmatter, the criteria
 style. `.forge/<slug>/` only when the project has no convention.
+
+**Author into the template in force**, resolved the same way as in audit mode.
+On Forge's default, the sections are listed in `references/handoff-template.md`
+and exist to satisfy the nine contract checks — so a spec authored into it
+should pass the contract by construction rather than by luck.
+
+If the project has no template and the user wants one, offer to write Forge's
+default to `.forge/template.md` so the project owns it from then on. Never
+write a template as a side effect of authoring or auditing.
 
 Never create a parallel spec next to a project's existing one. If what Forge
 produced doesn't fit the house format, that's a finding to raise, not a reason

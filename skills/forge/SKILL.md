@@ -235,6 +235,7 @@ Share the published link with the user and summarize what was produced. Before t
 Reference guides in `references/`:
 
 - `conventions.md` — detecting and adopting a project's existing convention
+- `handoff-template.md` — template precedence, and Forge's default shape
 - `rfa-contract.md` — the nine checks, EARS patterns, and audit discipline
 - `state-inventory.md` — the states to walk, durable IDs, auditing for gaps
 - `triage.md` — the three triage questions, the four routes, and re-routing

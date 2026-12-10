@@ -28,6 +28,9 @@ checkboxes, and links tickets in frontmatter, do all three.
 
 Work in this order:
 
+0. **Write into the template in force.** You are told which it is. Match its
+   sections, order and frontmatter fields exactly; do not add sections it does
+   not have, and do not silently drop ones it requires.
 1. **Enumerate the states** before writing any criteria. Walk
    `references/state-inventory.md` and list what applies, giving each a
    durable ID. Record deliberate exclusions — "no offline handling, admin-only
@@ -48,8 +51,24 @@ codebase.
 
 ## Audit mode
 
-You are given an existing spec. Read it critically and report what would stop
-an agent from executing it, or stop a human from knowing whether it's done.
+You are given an existing spec, plus **the template in force and which of
+three sources it came from** — an explicit template the project maintains, a
+shape inferred from existing specs, or Forge's default. Read the spec
+critically and report what would stop an agent from executing it, or stop a
+human from knowing whether it's done.
+
+**Judge against both referents, and keep them apart in your report.** The
+template is the shape — a missing required section, sections out of order,
+an absent frontmatter field. The contract is the quality bar — see the nine
+checks below. A spec can match the template exactly and still fail the
+contract, which is the more common and more serious case.
+
+When the template is thinner than the contract, report the contract gap as a
+gap and say the template never asked for it. That is a finding about the
+template rather than about the spec's author, and phrasing it the other way
+makes the audit feel like a compliance exercise. If you see the same gap in the
+sibling specs you read, say so once — it is a template problem, not a spec
+problem.
 
 Read the surrounding project first — two or three sibling specs, the
 constitution, and any stated precedence between documents. You need to know
