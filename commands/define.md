@@ -17,8 +17,8 @@ This is the mode to reach for on a project that already writes specs. It
 doesn't require a charter, a decision record, or anything else from Forge —
 point it at a file and it works.
 
-1. Read the project's conventions, per `references/conventions.md`.
-2. **Resolve the template in force**, per `references/handoff-template.md`:
+1. Read the project's conventions, per `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/conventions.md`.
+2. **Resolve the template in force**, per `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/handoff-template.md`:
    an explicit template file the project maintains, a shape inferred from two
    or three existing specs, or Forge's default if the project has neither.
    State which of the three you used — the reader needs to know what standard
@@ -27,7 +27,7 @@ point it at a file and it works.
    audit mode, passing the spec path, the resolved template and its source,
    the sibling examples, and the constitution's location.
 4. Present the findings ranked by cost of being wrong — see the order in
-   `references/rfa-contract.md`. Lead with the one that matters most, not with
+   `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/rfa-contract.md`. Lead with the one that matters most, not with
    check 1.
 
 **The audit has two referents and they answer different questions.** The
@@ -62,7 +62,7 @@ project has existing code in the area, run `/forge:delta` first; writing a spec
 without reading the system is the gap this framework exists to close.
 
 **Pass one: shape.** Resolve the template first, then enumerate the states per
-`references/state-inventory.md`, with durable IDs. This comes before any
+`${CLAUDE_PLUGIN_ROOT}/skills/forge/references/state-inventory.md`, with durable IDs. This comes before any
 criteria. Record deliberate exclusions rather than leaving them silent.
 
 Also settle: the journeys and their failure paths, non-functional
@@ -72,7 +72,7 @@ is built.
 
 **Pass two: specify.** Decompose into units and stories if the project has
 that notion, divided by journey rather than by data model. Write criteria from
-the states. Then run the nine checks in `references/rfa-contract.md` and report
+the states. Then run the nine checks in `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/rfa-contract.md` and report
 which pass.
 
 `--pass shape` or `--pass spec` runs one pass alone.
@@ -86,11 +86,11 @@ usually surface.
 ## Where it goes, and in what shape
 
 The project's own spec directory and format if it has one, per
-`references/conventions.md`. Match the numbering, the frontmatter, the criteria
+`${CLAUDE_PLUGIN_ROOT}/skills/forge/references/conventions.md`. Match the numbering, the frontmatter, the criteria
 style. `.forge/<slug>/` only when the project has no convention.
 
 **Author into the template in force**, resolved the same way as in audit mode.
-On Forge's default, the sections are listed in `references/handoff-template.md`
+On Forge's default, the sections are listed in `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/handoff-template.md`
 and exist to satisfy the nine contract checks — so a spec authored into it
 should pass the contract by construction rather than by luck.
 

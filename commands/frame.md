@@ -14,7 +14,7 @@ whatever was last discussed in the session.
 
 ## Triage
 
-Work the three questions in `references/triage.md`:
+Work the three questions in `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/triage.md`:
 
 1. Is the correct behavior already determined — by a promise, a spec, a
    regulation, a contract?
@@ -47,7 +47,7 @@ co-founder, or whoever else can genuinely say no.
 ## Detect the project's conventions first
 
 Before writing anything, find out whether this project already has a way of
-doing this. Read `references/conventions.md` and work its detection list:
+doing this. Read `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/conventions.md` and work its detection list:
 spec directory, decision records, constitution, identity scheme, criteria
 style, outcome practice, stated precedence.
 

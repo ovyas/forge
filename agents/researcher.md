@@ -48,7 +48,7 @@ You're always given Tier 0 answers (the user's intake responses) as context — 
 4. **Tier 4 — competitive & industry/market sources.**
 5. **Tier 5 — general web research.** Use only to fill whatever gaps remain after Tiers 1–4.
 
-Follow `references/evidence-sourcing.md` throughout: free and official sources only, never scraped or paywalled data. If no free/authorized source covers a claim, return it as a gap rather than guessing or substituting an unauthorized source.
+Follow `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/evidence-sourcing.md` throughout: free and official sources only, never scraped or paywalled data. If no free/authorized source covers a claim, return it as a gap rather than guessing or substituting an unauthorized source.
 
 ## Stage inference
 

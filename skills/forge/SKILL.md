@@ -60,7 +60,7 @@ Forge weighs evidence by source, not just by whether it supports a claim. When s
 | 4 | Competitive & industry/market sources | |
 | 5 | General web research | Fills whatever gaps remain after Tiers 0–4 |
 
-All evidence-gathering follows the free, ToS-safe sourcing policy in `references/evidence-sourcing.md` — official filings and public pages only, never scraped or paywalled data.
+All evidence-gathering follows the free, ToS-safe sourcing policy in `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/evidence-sourcing.md` — official filings and public pages only, never scraped or paywalled data.
 
 ## Revise Mode
 
@@ -84,18 +84,18 @@ Reconcile**. Three stages are built; the rest are in progress (see the repo's
 ROADMAP).
 
 - **Frame** (`/forge:frame`) — triage the request, pick a route, name a
-  decider. Writes `charter.md`. See `references/triage.md`.
+  decider. Writes `charter.md`. See `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/triage.md`.
 - **Ground**, system lane (`/forge:delta`) — read the codebase and report what
   it does today versus what the request needs. Writes `delta.md`. See
-  `references/delta-statement.md`.
+  `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/delta-statement.md`.
 - **Ground**, market lane (`/forge:research`) — verify a claim or explore an
   idea. The research workflow below is this lane.
 - **Decide** (`/forge:decide`) — build the case, work the gate questions,
   record a verdict. Writes `decision-record.md`. See
-  `references/decision-record.md`.
+  `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/decision-record.md`.
 - **Define** (`/forge:define`) — turn a verdict into a spec an agent can
   execute, or `--audit` an existing spec against the Ready-for-Agent contract.
-  See `references/rfa-contract.md` and `references/state-inventory.md`.
+  See `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/rfa-contract.md` and `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/state-inventory.md`.
 
 ### Conventions come first
 
@@ -103,7 +103,7 @@ Before writing anything into a repository, find out whether it already has a
 way of doing this. Many projects have their own spec directory, decision
 records, numbering scheme and acceptance-criteria format — and where they do,
 **Forge adopts theirs rather than adding a second system.** See
-`references/conventions.md`.
+`${CLAUDE_PLUGIN_ROOT}/skills/forge/references/conventions.md`.
 
 The rule that matters most: *don't become another document.* A project with a
 stated precedence order between its documents does not need a competitor to
@@ -186,7 +186,7 @@ Skip this phase entirely if there's no existing product (the standalone-idea cas
 3. Mine customer voice — app store reviews, G2/Capterra/Trustpilot, Reddit/forum threads, support-community complaints. Prioritize direct customer language over inferred pain points.
 4. Note strengths as well as gaps — a credible audit isn't just a list of weaknesses.
 
-See `references/product-audit.md`. In Grounded mode, check internal materials first — if an internal roadmap or backlog already documents a gap, cite that over an inferred one.
+See `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/product-audit.md`. In Grounded mode, check internal materials first — if an internal roadmap or backlog already documents a gap, cite that over an inferred one.
 
 ### Phase 3: Competitive Landscape
 
@@ -195,12 +195,12 @@ See `references/product-audit.md`. In Grounded mode, check internal materials fi
 3. Compare features and pricing where evidence supports it.
 4. Find analogous-company patterns — comparable companies that pursued a similar expansion, and what happened. This is reference-class reasoning that feeds Phase 5, not just a competitor list.
 
-See `references/competitive-analysis.md`.
+See `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/competitive-analysis.md`.
 
 ### Phase 4: Market & Industry Trends
 
 1. Identify the growth rate (CAGR) of the relevant market segment — expanding, flat, or contracting.
-2. Note regulatory tailwinds or headwinds specific to the segment — this is load-bearing in regulated industries (see the regulatory floor in `references/risk-framework.md`).
+2. Note regulatory tailwinds or headwinds specific to the segment — this is load-bearing in regulated industries (see the regulatory floor in `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/risk-framework.md`).
 3. Note any technology or buyer-behavior shifts that create or close the opportunity window.
 
 Findings here directly inform the market/timing and regulatory/compliance risk ratings in Phase 5.
@@ -209,8 +209,8 @@ Findings here directly inform the market/timing and regulatory/compliance risk r
 
 For each opportunity identified (an expansion direction, a new product idea, or a specific gap worth closing):
 
-1. **Size it.** TAM (top-down triangulated with bottom-up where data allows), SAM (narrowed to the reachable segment), and SOM (realistic capture given competitive intensity and company stage). State methodology and sources explicitly, not just a number. See `references/market-sizing.md`.
-2. **Rate the five risks** — market/timing, adoption, execution, competitive, regulatory/compliance — each Low/Medium/High with specific evidence. Weight them by company stage per `references/risk-framework.md`, applying the regulatory floor in regulated industries regardless of stage.
+1. **Size it.** TAM (top-down triangulated with bottom-up where data allows), SAM (narrowed to the reachable segment), and SOM (realistic capture given competitive intensity and company stage). State methodology and sources explicitly, not just a number. See `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/market-sizing.md`.
+2. **Rate the five risks** — market/timing, adoption, execution, competitive, regulatory/compliance — each Low/Medium/High with specific evidence. Weight them by company stage per `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/risk-framework.md`, applying the regulatory floor in regulated industries regardless of stage.
 3. **Note supporting or undermining data** — analogous-company outcomes, willingness-to-pay signals, unit-economics directionality — anything that reinforces or complicates the case.
 4. **Tag provenance** on every claim, per the Evidence Hierarchy — user-supplied, internally-grounded, or externally-inferred.
 
@@ -220,7 +220,7 @@ Rank opportunities relative to each other rather than presenting them as an undi
 
 Assemble the researched and synthesized content into the artifact, with a visible header showing company name, mode (Blackbox/Grounded), stage, and version (v1.0 for a new document). Publish via the Artifact tool.
 
-Share the published link with the user and summarize what was produced. Before treating any 12–18 month expansion plan as final, work the six gate questions in `references/risk-framework.md` — adversarially, as a skeptic would.
+Share the published link with the user and summarize what was produced. Before treating any 12–18 month expansion plan as final, work the six gate questions in `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/risk-framework.md` — adversarially, as a skeptic would.
 
 ## Related Commands
 
@@ -232,7 +232,11 @@ Share the published link with the user and summarize what was produced. Before t
 
 ## Additional Resources
 
-Reference guides in `references/`:
+Reference guides live at `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/`.
+**Always reference them by that absolute form, never as a bare `references/…`
+path.** The plugin is installed outside the project a session runs in, so a
+relative path resolves to nothing and the guide is silently skipped —
+`${CLAUDE_PLUGIN_ROOT}` is substituted when the content loads.
 
 - `conventions.md` — detecting and adopting a project's existing convention
 - `handoff-template.md` — template precedence, and Forge's default shape

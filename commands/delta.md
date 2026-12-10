@@ -50,15 +50,15 @@ it cannot modify the codebase it reads. Persist its output yourself.
 
 Where it goes depends on the project's conventions — read
 `.forge/conventions.md` if it exists, or detect per
-`references/conventions.md`.
+`${CLAUDE_PLUGIN_ROOT}/skills/forge/references/conventions.md`.
 
 - **Project has a spec convention** — the delta belongs *in* the house spec,
   usually under its problem or design section. A statement of current behavior
   is exactly what those sections are for, and a separate delta file would be
-  the extra document `references/conventions.md` warns about.
+  the extra document `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/conventions.md` warns about.
 - **No convention** — write `.forge/<slug>/delta.md`.
 
-Keep the five fields from `references/delta-statement.md`: Today, Asked, Delta,
+Keep the five fields from `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/delta-statement.md`: Today, Asked, Delta,
 Blast radius, Unknowns. Preserve every citation the surveyor returned, and
 preserve the observed/inferred marking. Do not tidy an inference into a
 statement of fact — that marking is the point.

@@ -32,7 +32,7 @@ Work in this order:
    sections, order and frontmatter fields exactly; do not add sections it does
    not have, and do not silently drop ones it requires.
 1. **Enumerate the states** before writing any criteria. Walk
-   `references/state-inventory.md` and list what applies, giving each a
+   `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/state-inventory.md` and list what applies, giving each a
    durable ID. Record deliberate exclusions — "no offline handling, admin-only
    screen" is doing the work; silence isn't.
 2. **Decompose** into units and stories, if the project has that notion.
@@ -41,7 +41,7 @@ Work in this order:
 3. **Write criteria from the states.** Each state becomes a criterion, nearly
    mechanically. A sustained state is a `WHILE`, a conditional one an
    `IF/THEN`, a transition a `WHEN`.
-4. **Run the contract** in `references/rfa-contract.md` against your own
+4. **Run the contract** in `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/rfa-contract.md` against your own
    output and report which checks your draft passes. Do not claim a pass you
    haven't verified.
 
@@ -83,7 +83,7 @@ whether a test suite or a reviewer could say unambiguously that it holds. Quote
 the ones that couldn't and say what's missing from each — a number, a limit, a
 named observable, a definition of the failure case.
 
-**States.** Walk `references/state-inventory.md` against what the spec covers
+**States.** Walk `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/state-inventory.md` against what the spec covers
 and name the specific states that are absent. Watch for the two that hide: an
 undifferentiated "shows an error" where recoverable and terminal need different
 behavior, and a limit stated without behavior at the limit.

@@ -16,7 +16,7 @@ available and you want the case circulated first.
 
 Read `.forge/conventions.md` first if it exists — it says where this project
 keeps decision records and in what format. If it doesn't exist, detect per
-`references/conventions.md` before writing anything.
+`${CLAUDE_PLUGIN_ROOT}/skills/forge/references/conventions.md` before writing anything.
 
 Read the charter for the route, the decider, and the reversibility rating. If there's no charter, run Frame first — Decide without a
 route doesn't know how much process to apply, and without a named decider it
@@ -32,7 +32,7 @@ A case built on gaps should show its gaps.
 
 ## Pass one: the case
 
-Scale this to the route. See `references/decision-record.md`.
+Scale this to the route. See `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/decision-record.md`.
 
 **Trace** — skip the case. A defect doesn't need a business case. Go to the
 severity call.
@@ -40,14 +40,14 @@ severity call.
 **Weigh** — short: the problem, who it's affecting and how much, the cost of
 not doing it, and what this displaces on the roadmap.
 
-**Full** — the full case: sized per `references/market-sizing.md`, the four
+**Full** — the full case: sized per `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/market-sizing.md`, the four
 product risks each with a named owner, and a PR-FAQ written *before* the
 verdict. If the press release can't be written without hedging, that's a
 finding about the case, not a writing problem — report it.
 
 ## Pass two: the verdict
 
-Work the six gate questions in `references/risk-framework.md` — focus cost,
+Work the six gate questions in `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/risk-framework.md` — focus cost,
 milestone structure, downside survivability, competitive window, and on Full
 also capital fit and narrative fit. Ask them adversarially, as someone looking
 for the reason not to do this. A gate that only ever produces "go" isn't one.
@@ -76,7 +76,7 @@ field people skip and the one that makes the rest honest.
 Write the verdict where this project keeps decision records — its own
 directory and format if it has one, `.forge/<slug>/decision-record.md` if not.
 In the house format, keep every required field from
-`references/decision-record.md`: date, decider, verdict, the no-go condition,
+`${CLAUDE_PLUGIN_ROOT}/skills/forge/references/decision-record.md`: date, decider, verdict, the no-go condition,
 four risks with owners, the gate questions, success metric and baseline on go,
 named dissent, revisit triggers, and links to the evidence.
 

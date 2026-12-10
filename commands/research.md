@@ -21,7 +21,7 @@ Infer the mode from the input rather than asking: a claim or a question that can
 
 ## Running it
 
-Invoke `forge:researcher` via the Agent tool (`subagent_type: "forge:researcher"`), passing the input, the resolved mode, and any company/product context already established in this session. The agent follows the evidence hierarchy and the sourcing policy in `references/evidence-sourcing.md`.
+Invoke `forge:researcher` via the Agent tool (`subagent_type: "forge:researcher"`), passing the input, the resolved mode, and any company/product context already established in this session. The agent follows the evidence hierarchy and the sourcing policy in `${CLAUDE_PLUGIN_ROOT}/skills/forge/references/evidence-sourcing.md`.
 
 Persist the findings to `.forge/<slug>/research/` when a charter exists for this request, so the market lane's output sits alongside the charter, the delta, and the decision record. Standalone runs with no charter persist to `./research/` instead — explore mode usually has no charter yet, which is the point.
 
